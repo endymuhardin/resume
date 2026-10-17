@@ -1,0 +1,196 @@
+personal:
+  firstname: Endy
+  familyname: Muhardin
+  title: Payment Systems Architect & Trainer
+  organization: ArtiVisi Intermedia
+  address:
+    city: Kabupaten Bogor
+    region: West Java, Indonesia
+  phone: "+62 812 98000 468"
+  email: endy@muhardin.com
+  homepage: software.endy.muhardin.com
+
+style:
+  theme: classic
+  color: red
+  last_update: "20261016"
+
+summary: |
+  Payment systems architect with 20+ years in banking and payment software.
+  Has built ISO-8583 systems for production since 2008: ATM integration, EDC servers,
+  payment gateway and payment switch. Built an operator system for a national
+  real-time payment network, live in 2026, and an ISO 20022 real-time clearing and settlement proof of concept.
+  Wrote the HSM simulator used in his payment training.
+  Delivered 40+ corporate trainings for banks, payment processors and fintech teams.
+
+skills:
+  - category: Payment Messaging
+    items: ISO-8583 (MTI, bitmap, data elements, network management, reversal), ISO 20022 (pacs.008, pacs.002), SNAP BI Open API
+  - category: Payment Security
+    items: HSM, PIN Block, Key Hierarchy (ZMK/ZPK/TPK), MAC, Key Ceremony, PCI-DSS, RSA/HMAC Request Signing
+  - category: Payment Platforms
+    items: Payment Switch, Payment Gateway, ATM/EDC Integration, Virtual Account, Real-Time Clearing and Settlement, Remittance
+  - category: Frameworks
+    items: Java, Spring Boot, jPOS (Q2, Channel, MUX, Packager), Kafka, Kafka Streams, Go
+  - category: Data & Platform
+    items: PostgreSQL, Oracle, Docker, Kubernetes/OpenShift, Ansible, OpenTelemetry
+  - category: Application Security
+    items: OAuth 2.0, OpenID Connect, Keycloak SSO, OWASP Top 10, SAST/DAST
+
+experience:
+  - year: "2008--now"
+    organization: ArtiVisi Intermedia
+    url: http://www.artivisi.com
+    role: Senior Consultant, Solution Architect
+    location: Jakarta
+    description: Architect and build payment systems, banking integrations and payment simulators; deliver corporate training on payment systems and software architecture
+
+  - year: "2006--now"
+    organization: Brainmatics
+    url: http://www.brainmatics.com
+    role: Trainer
+    location: Jakarta
+    description: Deliver corporate training on payment systems (ISO-8583, jPOS), application security, microservices and DevSecOps
+
+  - year: "2024--now"
+    organization: STMIK Tazkia
+    url: https://www.tazkia.ac.id
+    role: Vice Chairman, Lecturer
+    location: Bogor
+    description: In charge of curriculum and quality assurance
+
+  - year: "2017--2024"
+    organization: Universitas Tazkia
+    url: https://www.tazkia.ac.id
+    role: IT Dept Head, Lecturer
+    location: Bogor
+    description: Manage IT department, architect campus information systems including multi-bank virtual account payment
+
+  - year: "2003--2008"
+    organization: Enciety, Telematics Indonesia, BaliCamp
+    role: Lead Programmer, Software Engineering Process Group
+    description: Core banking application development; corporate-wide CMMI process (ML-3 achieved 2007)
+
+software_development:
+  - year: "2026"
+    project: Real-Time Payment Network Operator System
+    client: Via system integrator
+    role: Solution Architect, Lead Programmer
+    description: Operator system for a national real-time payment network. Participant reference data with maker-checker approval, directory sign-in with second factor, OAuth service-to-service API. In production since September 2026
+    tech: Java 25, Spring Boot, Vue 3, Oracle, Kubernetes/OpenShift, OpenTelemetry
+
+  - year: "2026"
+    project: Real-Time Interbank Clearing and Settlement (Proof of Concept)
+    client: Via system integrator
+    role: Solution Architect, Lead Programmer
+    description: Clean-room proof of concept of a national real-time credit transfer system. ISO 20022 pacs.008/pacs.002 flow, two-phase prefunded settlement, Kafka as source of truth with Oracle CQRS projection. Money conservation and exactly-once terminal state held across 3.7M transactions, including a settlement-engine crash mid-run
+    tech: Java 25, Spring Boot 4, Kafka Streams, RocksDB, Oracle, Ansible
+
+  - year: "2026"
+    project: SNAP Provider Simulator
+    client: ArtiVisi Intermedia (open source)
+    role: Software Architect, Lead Programmer
+    description: Bank-side simulator of SNAP BI virtual account APIs for partner development and testing. Asymmetric and symmetric request signing, bank-hosted and biller-hosted inquiry and payment, statement export
+    tech: Java, Spring Boot, PostgreSQL
+
+  - year: "2023--2025"
+    project: Remittance Gateway
+    client: State-owned bank
+    role: Software Architect, Lead Programmer
+    description: Remittance API gateway. Account and vostro inquiry, transfer with amend and cancel, bill payment, OAuth 2.0 authorization server, Kafka messaging to the bank backend
+    tech: Java 21, Spring Boot, Spring Authorization Server, Kafka, PostgreSQL
+
+  - year: "2025"
+    project: HSM Simulator
+    client: ArtiVisi Intermedia
+    role: Software Architect, Lead Programmer
+    description: Educational HSM for payment training. PIN block encryption and translation, MAC generation and verification, key ceremony, inter-bank key exchange
+    tech: Java 21, Spring Boot, PostgreSQL, AES-256, ISO-8583 PIN Blocks
+
+  - year: "2018"
+    project: Virtual Account Integration
+    client: STEI Tazkia
+    role: Software Architect, Lead Programmer
+    description: Automated virtual account payment from 3 banks (BSM, BNI, CIMB) with unified reconciliation
+    tech: Java, Spring, REST, SOAP
+
+  - year: "2013"
+    project: Payment Switching System
+    client: ArtiVisi Intermedia
+    role: Software Architect, Lead Programmer
+    description: Switch routing ISO-8583 transactions across multiple payment endpoints. Message transformation, transaction logging and reconciliation
+    tech: Java, ISO-8583
+
+  - year: "2011"
+    project: Payment Gateway System
+    client: ArtiVisi Intermedia
+    role: Software Architect, Lead Programmer
+    description: Front office and back office for a bill payment outlet network
+    tech: Java, ISO-8583
+
+  - year: "2010"
+    project: EDC Server
+    client: G4S Euronet
+    role: Software Architect, Lead Programmer
+    description: Server managing a fleet of EDC terminals. Device provisioning, transaction routing
+    tech: Java, ISO-8583
+
+  - year: "2008"
+    project: ATM Integration
+    client: Bank Windu Kencana (now CCB Indonesia)
+    role: Software Architect, Lead Programmer
+    description: Connect core banking to the ATM BCA network. Transaction mapping, error handling, reconciliation
+    tech: Java, Spring Framework, Hibernate, ISO-8583
+
+training_topics:
+  - topic: Payment Systems (ISO-8583)
+    description: Payment ecosystem, MTI and bitmap, data elements, network management (sign-on, echo, key exchange), reversal and repeat, PIN block and HSM, MAC, jPOS Q2/Channel/MUX/Packager, ATM-to-switch labs with Spring Boot
+    clients: Bank BCA, Visionet Data Internasional (payment processor), Induk Koperasi Kredit
+
+  - topic: Application Security
+    description: OWASP Top 10, PCI-DSS, cryptography fundamentals, PKI, authentication and MFA, OAuth 2.0, SAST/DAST
+    clients: MTI/Yokke (payment processor), Direktorat Jenderal Pajak, Indonesian Government
+
+  - topic: Site Reliability Engineering
+    description: SRE fundamentals, Linux administration, Docker, high availability, incident response
+    clients: ArtaJasa (national ATM and payment switch)
+
+  - topic: Microservices Architecture
+    description: Spring Cloud, API gateway, service discovery, config server, circuit breaker
+    clients: Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
+
+  - topic: Java & Spring Framework
+    description: Spring Boot, Spring Security, JPA, REST API, reactive programming
+    clients: Doku (payment gateway), Bank Jateng, Pegadaian, TelkomSigma, Ministry of Finance
+
+  - topic: DevSecOps & Kubernetes
+    description: Docker, Kubernetes, CI/CD, SAST/DAST integration, security scanning pipelines
+    clients: Bank BCA, Ditjen Bea Cukai, Asuransi Kredit Indonesia
+
+consulting:
+  - year: "2021"
+    client: PT Kereta Api Indonesia
+    topic: Enterprise SSO Architecture
+
+  - year: "2018"
+    client: ICON+
+    topic: CMMI Dev Maturity Level 3
+
+  - year: "2018"
+    client: Jurnal.id
+    topic: Application Architecture Assessment
+
+  - year: "2013"
+    client: VeriTrans (now Midtrans)
+    topic: Payment Gateway Architecture Review
+
+education:
+  - year: "2020"
+    degree: Master of Economics (Islamic Economics)
+    institution: Institut Agama Islam Tazkia
+    location: Bogor
+
+  - year: "1997--2001"
+    degree: Bachelor of Engineering (Industrial Engineering)
+    institution: STT Telkom
+    location: Bandung
