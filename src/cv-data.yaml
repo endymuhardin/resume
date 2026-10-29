@@ -13,7 +13,7 @@ personal:
 style:
   theme: classic
   color: red
-  last_update: "20260205"
+  last_update: "20261030"
 
 summary: |
   IT Consultant with 20+ years of experience in software architecture,
@@ -261,8 +261,8 @@ training_topics:
     clients: ArtaJasa
 
   - topic: Microservices Architecture
-    description: Spring Cloud, API Gateway, Service Discovery, Config Server
-    clients: Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
+    description: Spring Cloud, API Gateway, Service Discovery, Config Server, Golang, gRPC, Kafka Saga & Outbox, OpenTelemetry
+    clients: Bank Jateng, Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
 
   - topic: DevSecOps & Kubernetes
     description: Docker, Kubernetes, CI/CD, SAST/DAST Integration, Security Scanning Pipelines

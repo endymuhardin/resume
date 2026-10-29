@@ -13,7 +13,7 @@ personal:
 style:
   theme: classic
   color: red
-  last_update: "20260205"
+  last_update: "20261030"
 
 summary: |
   Solution Architect with 20+ years of experience designing enterprise systems
@@ -261,8 +261,8 @@ consulting:
 
 training_topics:
   - topic: Microservices Architecture
-    description: Spring Cloud, API Gateway, Service Discovery, Config Server, Circuit Breaker
-    clients: Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
+    description: Spring Cloud, API Gateway, Service Discovery, Config Server, Circuit Breaker, Golang, gRPC, Kafka Saga & Outbox, OpenTelemetry
+    clients: Bank Jateng, Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
 
   - topic: Payment Systems (ISO-8583)
     description: Payment Gateway Architecture, ATM/EDC Integration, Bank Switching, Spring Boot + jPOS
