@@ -224,13 +224,13 @@ experience:
   location: Bogor
   variants:
     general:
-      role: Senior Consultant
+      role: Principal Consultant
       description: Analyse customer requirement, propose, and implement solution. Provide expertise on software architecture, project management, and software development process improvement
     architect:
-      role: Senior Consultant, Solution Architect
+      role: Principal Consultant, Solution Architect
       description: Design solution architecture for enterprise clients, evaluate technology stacks, lead implementation of payment systems, banking platforms, and integration solutions
     payment:
-      role: Senior Consultant, Solution Architect
+      role: Principal Consultant, Solution Architect
       description: Architect and build payment systems, banking integrations and payment simulators; deliver corporate training on payment systems and software architecture
     academic-id:
       year: 2008--sekarang
@@ -1250,6 +1250,6 @@ intellectual_property:
   title: Sistem Informasi Manajemen Tata Kelola dan Media Informasi Publik Masjid Berbasis Web Responsif
   variants:
     academic-id:
-      kind: Hak cipta nasional, tercatat 10 April 2026
+      kind: Hak cipta program komputer, Nomor Pencatatan 001223947 (2026)
     academic-en:
-      kind: National copyright registration, 10 April 2026
+      kind: Computer program copyright, registration number 001223947 (2026). Co-creator; rights held by STMIK Tazkia
