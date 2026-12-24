@@ -5,58 +5,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build Commands
 
 ```bash
-# Build all formats (PDF + HTML)
-./build.sh all
-
-# Build specific template
-./build.sh artivisi    # Custom Artivisi template (recommended, 2 pages)
-./build.sh architect   # Solution Architect specialized CV (artivisi template)
-./build.sh payment     # Payment Systems Architect & Trainer CV (artivisi template)
-./build.sh moderncv    # ModernCV template (4 pages)
-./build.sh altacv      # AltaCV two-column (3 pages)
-./build.sh jakes       # ATS-friendly minimal (2 pages)
-./build.sh html        # GitHub Pages version → index.html
-./build.sh card        # Digital business card → card.html
+./build.sh all           # general, architect, payment, academic-id, academic-en PDFs + index.html + card.html
+./build.sh artivisi      # general profile, artivisi template → output/cv-endy-YYYYMMDD.pdf
+./build.sh architect     # → output/cv-endy-YYYYMMDD-architect.pdf
+./build.sh payment       # → output/cv-endy-YYYYMMDD-payment.pdf
+./build.sh academic-id   # academic CV, Indonesian
+./build.sh academic-en   # academic CV, English
+./build.sh html          # GitHub Pages version → index.html
+./build.sh card          # digital business card → card.html
+./build.sh moderncv|awesome-cv|altacv|jakes   # alternative templates, general profile
 ```
 
-Requires Docker. Outputs go to `output/cv-endy-YYYYMMDD-<template>.pdf`.
+Requires Docker. The target argument is mandatory.
 
 ## Architecture
 
-Data-driven CV system using Pandoc templating:
+One fact base, several profiles:
 
 ```
-src/cv-data.yaml          → Single source of truth for all CV content
-src/templates/*/template.tex → LaTeX templates with Pandoc variables
-src/templates/html/template.html → HTML template for web version
+src/cv.yaml → src/build-data.py <profile> → output/cv-data.yaml → Pandoc + template → .tex → LaTeX → PDF
 ```
 
-**Data flow:** `cv-data.yaml` → Pandoc + template → `.tex` → LaTeX compiler → PDF
+- `src/cv.yaml` is the only place to edit content. Do not recreate per-CV data files.
+- Sections (`experience`, `software_development`, `consulting`, `training_topics`, `opensource`, `writings`, `education`, `publications`, `teaching`, `community_service`, `speaking`) list entries with an `id`.
+- `profiles.<name>.sections.<section>` lists the ids a profile shows, in display order. Inclusion and order live there, not on the entry.
+- An entry's top-level fields apply to all profiles; `variants.<profile>` adds or replaces fields for one profile.
+- `src/build-data.py` has no defaults: unknown id, missing required field (see `REQUIRED`), or an entry shown by no profile is an error.
+- Academic profiles carry `labels` (section titles) so `src/templates/academic/template.tex` serves both languages.
 
-Each template uses Pandoc variable syntax (`$variable$`, `$for(list)$...$endfor$`, `$if(condition)$...$endif$`) to interpolate YAML data.
+## Content rules
+
+- Commercial profiles (general, architect, payment): no academic degrees after the name. Academic profiles: `personal.suffix` carries them.
+- Client confidentiality is per client. PT Kereta Api Indonesia: name only, no architecture or technology. The 2026 back-office entry in the payment profile must not identify the institution or the network.
+- The general and payment CVs are kept to two pages; check the page count after adding entries.
 
 ## Template System
 
-Templates use different LaTeX engines:
-- `moderncv`, `jakes`, `artivisi`: pdflatex
+Templates use Pandoc variable syntax (`$variable$`, `$for(list)$...$endfor$`, `$if(condition)$...$endif$`).
+
+- `artivisi`, `academic`, `moderncv`, `jakes`: pdflatex
 - `awesome-cv`: xelatex
 - `altacv`: lualatex
 
-Custom `.cls` files (altacv.cls, awesome-cv.cls) are copied to output/ before compilation.
-
-## YAML Data Structure
-
-Key sections in `cv-data.yaml`:
-- `personal`: Contact info (firstname, familyname, email, phone, homepage, address)
-- `style`: Theme settings (color, last_update)
-- `summary`: Professional summary text
-- `skills`: Array of {category, items}
-- `experience`: Array of {year, organization, role, description}
-- `software_development`: Project portfolio with {year, project, client, role, description, tech}
-- `consulting`: Consulting engagements
-- `training_topics`: Training expertise areas
-- `education`: Academic background
-
-## Adding New Content
-
-Edit `src/cv-data.yaml` directly. Templates automatically render new entries. To modify layout, edit the corresponding `template.tex` file.
+Custom `.cls` files (altacv.cls, awesome-cv.cls) are copied to output/ before compilation and removed afterwards.

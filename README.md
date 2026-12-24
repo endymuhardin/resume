@@ -1,83 +1,54 @@
 # Resume - Endy Muhardin
 
-Data-driven CV using YAML content + LaTeX/HTML templates with Pandoc.
+Data-driven CV: one YAML fact base, several profiles, LaTeX/HTML templates rendered with Pandoc.
 
-## Quick Start
+## Build
 
 ```bash
-# Build all formats
-./build.sh all
+./build.sh all           # the five CVs below, plus index.html and card.html
 
-# Build specific template
-./build.sh artivisi    # Custom Artivisi template (recommended)
-./build.sh architect   # Solution Architect specialized CV
-./build.sh payment     # Payment Systems Architect & Trainer CV (artivisi template)
-./build.sh moderncv    # ModernCV template
-./build.sh altacv      # AltaCV template
-./build.sh jakes       # Jake's Resume template
-./build.sh html        # HTML for GitHub Pages
-./build.sh card        # Digital business card
+./build.sh artivisi      # general CV                     → output/cv-endy-YYYYMMDD.pdf
+./build.sh architect     # solution architect CV          → output/cv-endy-YYYYMMDD-architect.pdf
+./build.sh payment       # payment systems CV             → output/cv-endy-YYYYMMDD-payment.pdf
+./build.sh academic-id   # academic CV, Indonesian        → output/cv-endy-YYYYMMDD-academic-id.pdf
+./build.sh academic-en   # academic CV, English           → output/cv-endy-YYYYMMDD-academic-en.pdf
+./build.sh html          # GitHub Pages version           → index.html
+./build.sh card          # digital business card          → card.html
+
+./build.sh moderncv      # alternative templates for the general profile
+./build.sh awesome-cv
+./build.sh altacv
+./build.sh jakes
 ```
 
-## Output
+Requires Docker. The target is mandatory.
 
-- `output/cv-endy-YYYYMMDD-artivisi.pdf` - Custom template (2 pages)
-- `output/cv-endy-YYYYMMDD-moderncv.pdf` - ModernCV (4 pages)
-- `output/cv-endy-YYYYMMDD-altacv.pdf` - AltaCV (3 pages)
-- `output/cv-endy-YYYYMMDD-jakes.pdf` - Jake's Resume (2 pages)
-- `index.html` - GitHub Pages version
-- `card.html` - Digital business card (standalone)
-
-## Prerequisites
-
-- Docker
-
-## Project Structure
+## How it works
 
 ```
-.
-├── src/
-│   ├── cv-data.yaml              # CV content (edit this)
-│   ├── cv-template.tex           # ModernCV template
-│   └── templates/
-│       ├── artivisi/template.tex # Custom Artivisi template
-│       ├── altacv/               # AltaCV template + class
-│       ├── jakes/template.tex    # Jake's Resume template
-│       ├── html/template.html    # HTML template
-│       └── card/template.html   # Business card template
-├── output/                       # Generated PDFs
-├── index.html                    # Generated HTML
-├── card.html                     # Generated business card
-├── build.sh                      # Build script
-└── README.md
+src/cv.yaml ──build-data.py <profile>──▶ output/cv-data.yaml ──pandoc + template──▶ .tex ──LaTeX──▶ PDF
 ```
 
-## Editing Content
+- `src/cv.yaml` holds every fact once.
+- A top-level section (`experience`, `software_development`, `publications`, ...) lists entries, each with an `id`.
+- `profiles.<name>` holds what differs per CV: title, summary, skills, and `sections.<section>`, the list of entry ids that profile shows, in display order.
+- An entry's own fields apply to every profile. `variants.<profile>` adds or replaces fields for that profile (different wording, or another language).
+- `src/build-data.py` stops with an error on an unknown id, a missing required field, or an entry that no profile shows.
 
-Edit `src/cv-data.yaml`:
+| Profile | Template | Pages |
+|---|---|---|
+| `general` | `src/templates/artivisi` (also html, card, and the alternative templates) | 2 |
+| `architect` | `src/templates/artivisi` | 3 |
+| `payment` | `src/templates/artivisi` | 2 |
+| `academic-id`, `academic-en` | `src/templates/academic` | 3–4 |
 
-| Section | Description |
-|---------|-------------|
-| `personal` | Name, title, contact info |
-| `summary` | Professional summary |
-| `skills` | Technical competencies |
-| `experience` | Work history |
-| `software_development` | Project portfolio |
-| `consulting` | Consulting engagements |
-| `training_topics` | Training expertise |
-| `education` | Academic background |
+## Editing
 
-## Templates
-
-| Template | Pages | Style | Best For |
-|----------|-------|-------|----------|
-| artivisi | 2 | Minimalist, brand colors | Primary/recommended |
-| moderncv | 4 | Classic professional | Detailed CV |
-| altacv | 3 | Two-column modern | Creative roles |
-| jakes | 2 | ATS-friendly minimal | Online applications |
-| card | 1 | Digital business card | Sharing, networking |
+- New fact: add one entry to its section in `src/cv.yaml`, then add its id to `sections` of every profile that should show it.
+- Different wording for one profile: add the field under `variants.<profile>` of that entry.
+- Remove an entry from one CV: delete its id from that profile's `sections`.
+- After a change, set `style.last_update` and run `./build.sh all`.
 
 ## GitHub Pages
 
-After pushing, enable GitHub Pages (Settings → Pages → Source: main) to serve at:
-`https://<username>.github.io/resume/`
+`index.html` is served at `https://endymuhardin.github.io/resume/`.

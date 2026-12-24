@@ -1,0 +1,1255 @@
+# Single fact base for every CV. Build one with: ./build.sh <target>
+#
+# - A top-level section (experience, software_development, ...) lists entries, each with an id.
+# - profiles.<name>.sections.<section> lists the ids that profile shows, in display order.
+# - An entry's own fields apply to every profile; variants.<profile> adds or replaces fields for it.
+# - src/build-data.py stops with an error on an unknown id, a missing required field,
+#   or an entry that no profile shows.
+
+personal:
+  firstname: Endy
+  familyname: Muhardin
+  organization: ArtiVisi Intermedia
+  address:
+    city: Kabupaten Bogor
+    region: West Java, Indonesia
+  phone: +62 812 98000 468
+  email: endy@muhardin.com
+  homepage: software.endy.muhardin.com
+
+style:
+  theme: classic
+  color: red
+  last_update: '20261224'
+
+profiles:
+  general:
+    title: IT Consultant
+    summary: |
+      IT Consultant with 20+ years of experience in software architecture,
+      enterprise application development, and process improvement.
+      Specialized in payment systems, microservices architecture, and DevSecOps practices.
+      Delivered 40+ corporate trainings and helped multiple organizations achieve CMMI Level 3.
+    skills:
+    - category: Architecture
+      items: Microservices, REST API, Event-Driven, Kafka, OAuth/SSO
+    - category: Programming
+      items: Java, Spring Boot, Spring Cloud, Hibernate, Go
+    - category: Payment Systems
+      items: ISO-8583, Payment Gateway, ATM/EDC Integration
+    - category: Domain
+      items: Banking, Insurance, Government, Education
+    - category: DevSecOps
+      items: Docker, Kubernetes, CI/CD, SAST (SpotBugs, CodeQL), DAST (OWASP ZAP)
+    - category: Infrastructure
+      items: Linux Administration, Cloud Services, Performance Tuning
+    - category: Process
+      items: CMMI, Scrum, Software Engineering, Quality Management
+    sections:
+      experience: [stmik-tazkia, artivisi-intermedia, brainmatics, universitas-tazkia, balicamp, telematics-indonesia, enciety]
+      software_development: [payment-gateway-account-receivable, tawqi, campus-website-admission-system, financial-management-system, snap-provider-simulator, remittance-gateway, enterprise-infrastructure-engagement, hsm-simulator, sharia-banking-system, accounting-system, islamic-education-management, seaport-management-system, virtual-account-integration, academic-information-system, payment-switching-system, payment-gateway-system, edc-server, atm-integration]
+      consulting: [2023-lembaga-administrasi-negara, 2022-pt-telkomsel, 2021-pt-kereta-api-indonesia, 2018-icon, 2018-jurnal-id, 2017-abhimata-persada, 2015-anabatic-technologies, 2013-veritrans]
+      training_topics: [generative-ai-for-business-productivity, site-reliability-engineering, microservices-architecture, devsecops-kubernetes, payment-systems-iso-8583, java-spring-framework, application-security, automated-testing, cmmi-process-improvement]
+      opensource: [oss-payment-gateway, oss-account-receivable, oss-balaka, oss-tawqi, oss-snap-provider-simulator, oss-hsm-simulator, oss-sawala, oss-aplikasi-tata-kelola, campus-application-suite, biller-simulator, web-application-template, playsms]
+      writings: [paper-2026-ocr, paper-2026-queue, markdown-dan-pandoc, minibook-log4j, konsep-dan-penggunaan-subversion]
+      education: [edu-2020, edu-1997-2001]
+  architect:
+    title: IT Consultant & Solution Architect
+    summary: |
+      Solution Architect with 20+ years of experience designing enterprise systems
+      across banking, payment, insurance, government, and education sectors.
+      Specialized in payment system architecture (ISO-8583), microservices and event-driven design,
+      high-availability infrastructure, and cross-system integration.
+      Led architecture for 16+ production systems and delivered 40+ corporate trainings on architecture topics.
+    skills:
+    - category: Solution Architecture
+      items: System Design, Integration Patterns, High Availability, Event-Driven Architecture, Domain-Driven Design
+    - category: API & Integration
+      items: REST API, SOAP, ISO-8583, Kafka, OAuth/SSO, OpenID Connect, SAML
+    - category: Payment Systems
+      items: Payment Gateway, ATM/EDC Integration, Bank Switching, HSM, PIN Block
+    - category: Platform & Infrastructure
+      items: Docker, Kubernetes, HAProxy, Ansible, Pulumi, PostgreSQL Replication
+    - category: Programming
+      items: Java, Spring Boot, Spring Cloud, Go, Hibernate
+    - category: Security
+      items: Keycloak SSO, OWASP Top 10, SAST/DAST, AES-256, Certificate Management
+    - category: Process & Governance
+      items: CMMI, Scrum, Architecture Review, Quality Management
+    sections:
+      experience: [stmik-tazkia, artivisi-intermedia, brainmatics, universitas-tazkia, balicamp, telematics-indonesia, enciety]
+      software_development: [payment-gateway-account-receivable, tawqi, silincah, aplikasi-tata-kelola, campus-website-admission-system, snap-provider-simulator, remittance-gateway, enterprise-infrastructure-engagement, hsm-simulator, sharia-banking-system, accounting-system, financial-management-system, islamic-education-management, sharia-insurance-onboarding, seaport-management-system, virtual-account-integration, academic-information-system, payment-switching-system, payment-gateway-system, edc-server, atm-integration, core-banking-application]
+      consulting: [2023-lembaga-administrasi-negara, 2022-pt-telkomsel, 2021-pt-kereta-api-indonesia, 2018-icon, 2018-jurnal-id, 2017-abhimata-persada, 2015-anabatic-technologies, 2013-veritrans]
+      training_topics: [microservices-architecture, payment-systems-iso-8583, application-security, devsecops-kubernetes, site-reliability-engineering, java-spring-framework, automated-testing, cmmi-process-improvement, generative-ai-for-business-productivity]
+      opensource: [oss-payment-gateway, oss-account-receivable, oss-balaka, oss-tawqi, oss-snap-provider-simulator, oss-hsm-simulator, oss-sawala, oss-aplikasi-tata-kelola, campus-application-suite, biller-simulator, web-application-template, playsms]
+      writings: [paper-2026-ocr, paper-2026-queue, markdown-dan-pandoc, minibook-log4j, konsep-dan-penggunaan-subversion]
+      education: [edu-2020, edu-1997-2001]
+  payment:
+    title: Payment Systems Architect & Trainer
+    summary: |
+      Payment systems architect with 20+ years in banking and payment software.
+      Has built ISO-8583 systems for production since 2008: ATM integration, EDC servers,
+      payment gateway and payment switch. Built a back-office system for a regulated
+      financial institution, live in 2026, and a clean-room ISO 20022 real-time clearing and settlement proof of concept.
+      Wrote the HSM simulator used in his payment training.
+      Delivered 40+ corporate trainings for banks, payment processors and fintech teams.
+    skills:
+    - category: Payment Messaging
+      items: ISO-8583 (MTI, bitmap, data elements, network management, reversal), ISO 20022 (pacs.008, pacs.002), SNAP BI Open API
+    - category: Payment Security
+      items: HSM, PIN Block, Key Hierarchy (ZMK/ZPK/TPK), MAC, Key Ceremony, PCI-DSS, RSA/HMAC Request Signing
+    - category: Payment Platforms
+      items: Payment Switch, Payment Gateway, ATM/EDC Integration, Virtual Account, Real-Time Clearing and Settlement, Remittance
+    - category: Frameworks
+      items: Java, Spring Boot, jPOS (Q2, Channel, MUX, Packager), Kafka, Kafka Streams, Go
+    - category: Data & Platform
+      items: PostgreSQL, Oracle, Docker, Kubernetes/OpenShift, Ansible, OpenTelemetry
+    - category: Application Security
+      items: OAuth 2.0, OpenID Connect, Keycloak SSO, OWASP Top 10, SAST/DAST
+    sections:
+      experience: [artivisi-intermedia, brainmatics, stmik-tazkia, universitas-tazkia, enciety-telematics-indonesia-balicamp]
+      software_development: [reference-data-administration-system, real-time-interbank-clearing-and-settlement-proof-of-concept, payment-gateway-account-receivable, snap-provider-simulator, remittance-gateway, hsm-simulator, virtual-account-integration, payment-switching-system, payment-gateway-system, edc-server, atm-integration]
+      consulting: [2021-pt-kereta-api-indonesia, 2018-icon, 2018-jurnal-id, 2013-veritrans]
+      training_topics: [payment-systems-iso-8583, application-security, site-reliability-engineering, microservices-architecture, java-spring-framework, devsecops-kubernetes]
+      education: [edu-2020, edu-1997-2001]
+  academic-id:
+    title: Dosen Program Studi S1 Sistem Informasi, STMIK Tazkia
+    language: id
+    personal:
+      suffix: S.T., M.E.
+      nidn: '0408067907'
+      nuptk: '8940757658130152'
+      email: endy@tazkia.ac.id
+      homepage: endy.muhardin.com
+      organization: STMIK Tazkia
+      address:
+        city: Kabupaten Bogor
+        region: Jawa Barat, Indonesia
+    summary: |
+      Sistem Informasi Keuangan Syariah: irisan antara fiqh muamalah (standar DSN-MUI dan AAOIFI) dan pengembangan sistem keuangan, meliputi akunting, *payment gateway*, ISO-8583, HSM, serta *identity and access management*. Lebih dari 20 tahun berpraktik sebagai pengembang dan arsitek sistem pembayaran dan perbankan.
+    labels:
+      summary: Bidang Kepakaran
+      experience: Riwayat Jabatan dan Pekerjaan
+      education: Pendidikan
+      publications: Publikasi
+      teaching: Pengajaran
+      teaching_note: Mata kuliah yang diampu di STMIK Tazkia, Kurikulum 2024.
+      code: Kode
+      course: Mata Kuliah
+      programme: Program Studi
+      semester: Smt
+      software_development: Karya Perangkat Lunak
+      community_service: Pengabdian kepada Masyarakat
+      speaking: Presentasi dan Workshop
+      intellectual_property: Hak Kekayaan Intelektual
+      updated: Diperbarui
+    sections:
+      experience: [stmik-tazkia, universitas-tazkia, artivisi-intermedia, brainmatics, enciety-telematics-indonesia-balicamp]
+      education: [edu-2020, edu-1997-2001]
+      publications: [pub-2026-ocr, pub-2026-queue]
+      intellectual_property: [hki-2026-simasjid]
+      teaching: [course-misi-101, course-misi-102, course-misi-103, course-misi-201, course-misi-202, course-misi-203, course-misi-304, course-misi-401, course-misi-404, course-miti-201, course-miti-202, course-miti-203]
+      software_development: [payment-gateway-account-receivable, tawqi, aplikasi-tata-kelola, silincah, accounting-system, hsm-simulator]
+      community_service: [pkm-2026-bssn-mobile, pkm-2026-iot-up, pkm-2026-ai-bsi, pkm-2025-sre-artajasa]
+      speaking: [talk-2026-claude-code-dosen]
+  academic-en:
+    title: Lecturer, Information Systems Undergraduate Programme, STMIK Tazkia
+    language: en
+    personal:
+      suffix: S.T., M.E.
+      nidn: '0408067907'
+      nuptk: '8940757658130152'
+      email: endy@tazkia.ac.id
+      homepage: endy.muhardin.com
+      organization: STMIK Tazkia
+      address:
+        city: Kabupaten Bogor
+        region: West Java, Indonesia
+    summary: |
+      Islamic financial information systems: the intersection of fiqh muamalah (DSN-MUI and AAOIFI standards) and financial systems engineering, covering accounting, payment gateways, ISO-8583, HSM, and identity and access management. More than 20 years of practice as a developer and architect of payment and banking systems.
+    labels:
+      summary: Field of Expertise
+      experience: Academic and Professional Appointments
+      education: Education
+      publications: Publications
+      teaching: Teaching
+      teaching_note: Undergraduate courses taught at STMIK Tazkia, 2024 curriculum.
+      code: Code
+      course: Course
+      programme: Programme
+      semester: Sem.
+      software_development: Software Works
+      community_service: Community Service
+      speaking: Talks and Workshops
+      intellectual_property: Intellectual Property
+      updated: Last updated
+    sections:
+      experience: [stmik-tazkia, universitas-tazkia, artivisi-intermedia, brainmatics, enciety-telematics-indonesia-balicamp]
+      education: [edu-2020, edu-1997-2001]
+      publications: [pub-2026-ocr, pub-2026-queue]
+      intellectual_property: [hki-2026-simasjid]
+      teaching: [course-misi-101, course-misi-102, course-misi-103, course-misi-201, course-misi-202, course-misi-203, course-misi-304, course-misi-401, course-misi-404, course-miti-201, course-miti-202, course-miti-203]
+      software_development: [payment-gateway-account-receivable, tawqi, aplikasi-tata-kelola, silincah, accounting-system, hsm-simulator]
+      community_service: [pkm-2026-bssn-mobile, pkm-2026-iot-up, pkm-2026-ai-bsi, pkm-2025-sre-artajasa]
+      speaking: [talk-2026-claude-code-dosen]
+
+experience:
+
+- id: stmik-tazkia
+  year: 2024--now
+  organization: STMIK Tazkia
+  url: https://www.tazkia.ac.id
+  role: Vice Chairman for Academic Affairs, Lecturer
+  location: Bogor
+  variants:
+    general:
+      description: In charge of curriculum and quality assurance
+    architect:
+      description: Design campus-wide information system architecture, oversee curriculum and quality assurance
+    payment:
+      description: In charge of curriculum and quality assurance
+    academic-id:
+      year: 2023--sekarang
+      role: Dosen Tetap Program Studi S1 Sistem Informasi; Wakil Ketua I Bidang Akademik, merangkap Pjs. Koordinator Program Studi S1 Sistem Informasi
+      description: Dosen tetap sejak 21 Desember 2023. Wakil Ketua I sejak 19 Februari 2024 (masa jabatan 2024--2029), penanggung jawab kurikulum dan penjaminan mutu
+    academic-en:
+      year: 2023--now
+      role: Permanent Lecturer, Information Systems Undergraduate Programme; Vice Chairman for Academic Affairs, concurrently Acting Head of the Programme
+      description: Permanent lecturer since 21 December 2023. Vice Chairman since 19 February 2024 (term 2024--2029), in charge of curriculum and quality assurance
+
+- id: artivisi-intermedia
+  year: 2008--now
+  organization: ArtiVisi Intermedia
+  url: https://artivisi.com
+  location: Bogor
+  variants:
+    general:
+      role: Senior Consultant
+      description: Analyse customer requirement, propose, and implement solution. Provide expertise on software architecture, project management, and software development process improvement
+    architect:
+      role: Senior Consultant, Solution Architect
+      description: Design solution architecture for enterprise clients, evaluate technology stacks, lead implementation of payment systems, banking platforms, and integration solutions
+    payment:
+      role: Senior Consultant, Solution Architect
+      description: Architect and build payment systems, banking integrations and payment simulators; deliver corporate training on payment systems and software architecture
+    academic-id:
+      year: 2008--sekarang
+      role: Principal Consultant
+      description: Merancang dan membangun sistem pembayaran dan integrasi perbankan; mengampu pelatihan korporat tentang sistem pembayaran dan arsitektur perangkat lunak
+    academic-en:
+      role: Principal Consultant
+      description: Designs and builds payment systems and banking integrations; delivers corporate training on payment systems and software architecture
+
+- id: brainmatics
+  year: 2006--now
+  organization: Brainmatics
+  url: http://www.brainmatics.com
+  role: Trainer
+  location: Jakarta
+  variants:
+    general:
+      description: Delivers training material on project management, software development, testing, and programming
+    architect:
+      description: Deliver architecture and engineering training on microservices, payment systems, DevSecOps, and application security
+    payment:
+      description: Deliver corporate training on payment systems (ISO-8583, jPOS), application security, microservices and DevSecOps
+    academic-id:
+      year: 2006--sekarang
+      role: Instruktur
+      description: Mengampu pelatihan korporat tentang sistem pembayaran, keamanan aplikasi, *microservices*, dan DevSecOps
+    academic-en:
+      description: Delivers corporate training on payment systems, application security, microservices and DevSecOps
+
+- id: universitas-tazkia
+  year: 2017--2024
+  organization: Universitas Tazkia
+  url: https://www.tazkia.ac.id
+  role: IT Dept Head, Lecturer
+  location: Bogor
+  variants:
+    general:
+      description: Manage IT department, develop campus information systems, lecture on programming
+    architect:
+      description: Architect and oversee campus information systems (academic, financial, HR), integrate multi-bank virtual account payment
+    payment:
+      description: Manage IT department, architect campus information systems including multi-bank virtual account payment
+    academic-id:
+      role: Kepala Bagian Teknologi Informasi, Dosen
+      description: Mengelola bagian TI dan merancang sistem informasi kampus, termasuk pembayaran *virtual account* multi-bank
+    academic-en:
+      description: Managed the IT department and designed campus information systems, including multi-bank virtual account payment
+
+- id: balicamp
+  year: 2005--2008
+  organization: BaliCamp
+  role: Software Engineering Process Group
+  variants:
+    general:
+      description: Research and implement corporate-wide process and procedure compliant with CMMI requirement. Achieved CMMI ML-3 in 2007
+    architect:
+      description: Architect organization-wide software development process and procedures compliant with CMMI requirements. Achieved CMMI ML-3 in 2007
+
+- id: telematics-indonesia
+  year: 2004--2005
+  organization: Telematics Indonesia
+  role: Lead Programmer
+  variants:
+    general:
+      description: Design software and write code on various client project
+    architect:
+      description: Design software architecture and implement client projects
+
+- id: enciety
+  year: 2003--2004
+  organization: Enciety
+  variants:
+    general:
+      role: Lead Programmer
+      description: Develop core banking application
+    architect:
+      role: Software Architect, Lead Programmer
+      description: Evaluate and compare available tech stacks, select the most appropriate combination for core banking application, define and implement overall application structure, apply design patterns as required
+
+- id: enciety-telematics-indonesia-balicamp
+  year: 2003--2008
+  organization: Enciety, Telematics Indonesia, BaliCamp
+  role: Lead Programmer, Software Engineering Process Group
+  description: Core banking application development; corporate-wide CMMI process (ML-3 achieved 2007)
+  variants:
+    academic-id:
+      role: Lead Programmer, Software Engineering Process Group
+      description: Pengembangan aplikasi *core banking*; proses pengembangan perangkat lunak sesuai CMMI (ML-3 tercapai 2007)
+
+education:
+
+- id: edu-2020
+  year: '2020'
+  institution: Institut Agama Islam Tazkia
+  location: Bogor
+  variants:
+    general:
+      degree: Islamic Economy
+      grade: Magister Ekonomi
+    architect:
+      degree: Islamic Economy
+      grade: Magister Ekonomi
+    payment:
+      degree: Master of Economics (Islamic Economics)
+    academic-id:
+      degree: Magister Ekonomi (M.E.), Ekonomi Syariah
+    academic-en:
+      degree: Master of Economics (M.E.), Islamic Economics
+
+- id: edu-1997-2001
+  year: 1997--2001
+  institution: STT Telkom
+  location: Bandung
+  variants:
+    general:
+      degree: Teknik Industri
+      grade: Sarjana Teknik
+    architect:
+      degree: Teknik Industri
+      grade: Sarjana Teknik
+    payment:
+      degree: Bachelor of Engineering (Industrial Engineering)
+    academic-id:
+      degree: Sarjana Teknik (S.T.), Teknik Industri
+      institution: Universitas Telkom (dahulu STT Telkom)
+    academic-en:
+      degree: Bachelor of Engineering (S.T.), Industrial Engineering
+      institution: Universitas Telkom (formerly STT Telkom)
+
+software_development:
+
+- id: payment-gateway-account-receivable
+  year: '2026'
+  project: Multi-Bank Virtual Account Gateway and Accounts Receivable
+  client: Yayasan Tazkia Cendekia (open source)
+  role: Software Architect, Lead Programmer
+  description: Self-hosted virtual account gateway with one adapter per bank protocol (SNAP, REST/JSON, SOAP/XML), sibling virtual accounts across banks for one charge, and scheduled reconciliation against bank transaction lists. Receivables subledger with instalment schedules, cash application and journal posting. In production since August 2026
+  tech: Java 25, Spring Boot 4, PostgreSQL, HTMX, Testcontainers, Playwright
+  variants:
+    general:
+      description: Self-hosted multi-bank virtual account gateway (SNAP, REST/JSON, SOAP/XML) with scheduled reconciliation, and a receivables subledger with instalment schedules and journal posting. In production since August 2026
+    academic-id:
+      project: Payment Gateway Virtual Account Multi-Bank dan Account Receivable
+      role: Arsitek dan pemrogram utama
+      description: "*Payment gateway virtual account* yang diinstal di server institusi, dengan adapter per protokol bank (SNAP, REST/JSON, SOAP/XML) dan rekonsiliasi terjadwal terhadap daftar transaksi bank. *Subledger* piutang dengan jadwal cicilan, *cash application*, dan posting jurnal. Digunakan di *production* sejak Agustus 2026"
+
+- id: tawqi
+  year: '2026'
+  project: Tawqi Electronic Signature
+  client: ArtiVisi Intermedia (open source)
+  role: Software Architect, Lead Programmer
+  description: Self-hosted PAdES PDF signing with an institution-owned certificate authority. Signers bound to positions, keys held in OpenBao (PKI and Transit), OIDC sign-in with TOTP, REST API with HMAC-signed webhooks, public verification by QR code
+  tech: Java 25, Spring Boot 4, PostgreSQL, OpenBao, PDFBox
+  variants:
+    general:
+      description: Self-hosted PAdES PDF signing with an institution-owned certificate authority, signers bound to positions, OIDC and TOTP sign-in, REST API, public verification by QR code
+    academic-id:
+      project: Tawqi, Tanda Tangan Elektronik
+      role: Arsitek dan pemrogram utama
+      description: Tanda tangan elektronik PDF berformat PAdES yang diinstal di server institusi, dengan CA milik institusi. Penanda tangan melekat pada jabatan, *private key* disimpan di OpenBao, login OIDC dengan TOTP, REST API dengan *webhook* bertanda tangan HMAC, verifikasi publik lewat kode QR
+
+- id: silincah
+  year: '2026'
+  project: Academic Information System (SILINCAH)
+  client: STMIK Tazkia
+  role: Co-developer
+  description: Campus academic system, in use since the 2026/2027 odd semester. Lecturer assignment, teaching workload reports, digital student card, outcome-based assessment, lecturer honorarium, sign-in hardening
+  variants:
+    academic-id:
+      project: Sistem Informasi Akademik (SILINCAH)
+      role: Pengembang bersama
+      description: Sistem akademik kampus, digunakan sejak semester ganjil 2026/2027. Penugasan dosen pengampu, laporan beban kerja dosen, kartu mahasiswa digital, penilaian berbasis capaian pembelajaran, honor dosen
+
+- id: aplikasi-tata-kelola
+  year: '2026'
+  project: Campus Governance Application (Aplikasi Tata Kelola)
+  client: STMIK Tazkia (open source)
+  role: Software Architect, Lead Programmer
+  description: Organization structure, positions and holders, document numbering register, decrees, letters and memos signed electronically through Tawqi. Early development; the repository and its commit history are arranged as a teaching example for application architecture
+  tech: Java, Spring Boot, PostgreSQL
+  variants:
+    academic-id:
+      project: Aplikasi Tata Kelola
+      role: Arsitek dan pemrogram utama
+      description: Struktur organisasi, jabatan dan pemegangnya, register penomoran dokumen, SK, surat, dan memo yang ditandatangani secara elektronik melalui Tawqi. Tahap awal pengembangan; *repository* dan riwayat *commit* disusun sebagai contoh ajar arsitektur aplikasi
+
+- id: campus-website-admission-system
+  year: '2026'
+  project: Campus Website & Admission System
+  client: STMIK Tazkia
+  tech: Go, Astro, Templ, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Kafka, Cloudflare Workers
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Marketing website with Astro SSG, admission portal with lead capture, applicant self-service, document review, payment verification via Kafka, WhatsApp notifications
+    architect:
+      role: Solution Architect
+      description: Event-driven admission pipeline with Kafka message broker, Astro SSG marketing site, applicant self-service portal, document review workflow, asynchronous payment verification, WhatsApp notification integration
+
+- id: financial-management-system
+  year: '2026'
+  project: Financial Management System
+  client: Yayasan Sahabat Quran
+  tech: Go, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Playwright
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Foundation financial management with student/teacher master data, attendance tracking, salary calculation, operational expenses, reporting
+    architect:
+      role: Solution Architect
+      description: Foundation financial system with master data management (students, teachers), attendance tracking, salary calculation engine, operational expense workflows, reporting module
+
+- id: enterprise-infrastructure-engagement
+  year: '2025'
+  project: Enterprise Infrastructure Engagement
+  client: PT Kereta Api Indonesia
+  description: Architecture, implementation and handover of enterprise IT infrastructure
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+    architect:
+      role: Solution Architect
+
+- id: hsm-simulator
+  year: '2025'
+  project: HSM Simulator
+  client: ArtiVisi Intermedia
+  tech: Java 21, Spring Boot, PostgreSQL, AES-256, ISO-8583 PIN Blocks
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Educational HSM simulator for payment training with PIN encryption, MAC generation, key ceremony, and inter-bank key exchange
+    architect:
+      role: Solution Architect
+      description: Hardware Security Module simulator architecture for payment training, PIN encryption/decryption with ISO-8583 PIN blocks, MAC generation and verification, key ceremony workflow, inter-bank key exchange protocol
+    payment:
+      role: Software Architect, Lead Programmer
+      description: Educational HSM for payment training. PIN block encryption and translation, MAC generation and verification, key ceremony, inter-bank key exchange
+    academic-id:
+      project: HSM Simulator
+      role: Arsitek dan pemrogram utama
+      description: 'Simulator HSM untuk pembelajaran sistem pembayaran: enkripsi PIN, pembuatan MAC, *key ceremony*, dan pertukaran kunci antarbank'
+    academic-en:
+      role: Software Architect, Lead Programmer
+      description: Educational HSM simulator for payment training with PIN encryption, MAC generation, key ceremony, and inter-bank key exchange
+
+- id: sharia-banking-system
+  year: '2025'
+  project: Sharia Banking System
+  client: ArtiVisi Intermedia
+  tech: Java 21, Spring Boot, PostgreSQL, Thymeleaf, Tailwind CSS
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Sharia-compliant banking with Wadiah, Mudharabah savings, Islamic financing products, approval workflows
+    architect:
+      role: Solution Architect
+      description: Domain-driven banking architecture with Sharia-compliant financial products (Wadiah, Mudharabah savings), multi-level approval workflows, Islamic financing product engine, accounting integration
+
+- id: accounting-system
+  year: '2025'
+  project: Balaka Accounting System
+  client: ArtiVisi Intermedia
+  tech: Spring Boot, PostgreSQL, Thymeleaf, HTMX, Alpine.js, ZAP DAST, Ansible, Pulumi
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: SMB accounting with Indonesian tax compliance (PPN, PPh), payroll, fixed assets, inventory
+    architect:
+      role: Solution Architect
+      description: Modular accounting architecture with Indonesian tax compliance (PPN, PPh), payroll engine, fixed asset depreciation, inventory management, infrastructure-as-code deployment
+    academic-id:
+      project: Aplikasi Akunting Balaka
+      role: Arsitek dan pemrogram utama
+      description: Aplikasi akunting *open source* untuk UMKM dengan kepatuhan pajak Indonesia (PPN, PPh), *payroll*, aset tetap, dan persediaan
+    academic-en:
+      role: Software Architect, Lead Programmer
+      description: SMB accounting with Indonesian tax compliance (PPN, PPh), payroll, fixed assets, inventory
+
+- id: islamic-education-management
+  year: '2024'
+  project: Islamic Education Management
+  client: Yayasan Sahabat Quran
+  tech: Spring Boot, PostgreSQL, Thymeleaf, Bootstrap
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Student registration, class scheduling, academic planning, performance analytics
+    architect:
+      role: Solution Architect
+      description: Education platform architecture with student registration flow, class scheduling engine, academic planning module, performance analytics dashboard
+
+- id: sharia-insurance-onboarding
+  year: '2023'
+  project: Sharia Insurance Onboarding
+  client: Client Undisclosed
+  tech: Java, Spring, Microservice, SOAP
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: New customer registration, underwriting, payment integration
+    architect:
+      role: Solution Architect
+      description: Insurance onboarding architecture with customer registration, underwriting rule engine, payment gateway integration via SOAP web services
+
+- id: seaport-management-system
+  year: '2022'
+  project: Seaport Management System
+  client: Pelabuhan Tiga Bersaudara
+  tech: Java, Spring, Microservice, SOAP
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Pilotage Management, Integration with Kemenhub App, Integration with Bank Payment
+    architect:
+      role: Solution Architect
+      description: Port operations architecture integrating pilotage management, Kemenhub (Ministry of Transport) application interface, bank payment settlement
+
+- id: virtual-account-integration
+  year: '2018'
+  project: Virtual Account Integration
+  client: STEI Tazkia
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Integrating automated virtual account payment from 3 banks (BSM, BNI, CIMB)
+      tech: Java, Spring, Microservice, REST, SOAP
+    architect:
+      role: Solution Architect
+      description: Multi-bank payment integration architecture connecting 3 bank virtual account systems (BSM, BNI, CIMB) with unified reconciliation
+      tech: Java, Spring, Microservice, REST, SOAP
+    payment:
+      role: Software Architect, Lead Programmer
+      description: Automated virtual account payment from 3 banks (BSM, BNI, CIMB) with unified reconciliation
+      tech: Java, Spring, REST, SOAP
+
+- id: academic-information-system
+  year: '2017'
+  project: Academic Information System
+  client: STEI Tazkia
+  tech: Java, Spring, Microservice, OAuth
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Students Enrollment, Tuition Fee Payment, Academic Administration, HR, etc
+    architect:
+      role: Solution Architect
+      description: Microservices architecture for campus system with OAuth-based SSO, modules for enrollment, tuition payment, academic administration, and HR
+
+- id: payment-switching-system
+  year: '2013'
+  project: Payment Switching System
+  client: ArtiVisi Intermedia
+  tech: Java, ISO-8583
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Switching application connecting and intermediating among multiple payment endpoint
+    architect:
+      role: Solution Architect
+      description: Payment switch architecture routing ISO-8583 transactions across multiple payment endpoints, message transformation, connection pooling, transaction logging and reconciliation
+    payment:
+      role: Software Architect, Lead Programmer
+      description: Switch routing ISO-8583 transactions across multiple payment endpoints. Message transformation, transaction logging and reconciliation
+
+- id: payment-gateway-system
+  year: '2011'
+  project: Payment Gateway System
+  client: ArtiVisi Intermedia
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Front office and back office application for billing payment outlet
+      tech: HTML, JavaScript, Java, ISO-8583
+    architect:
+      role: Solution Architect
+      description: Payment gateway architecture with front-office POS interface and back-office settlement system for billing payment outlets, ISO-8583 message handling
+      tech: HTML, JavaScript, Java, ISO-8583
+    payment:
+      role: Software Architect, Lead Programmer
+      description: Front office and back office for a bill payment outlet network
+      tech: Java, ISO-8583
+
+- id: edc-server
+  year: '2010'
+  project: EDC Server
+  client: G4S Euronet
+  tech: Java, ISO-8583
+  variants:
+    general:
+      role: Software Architect, Lead Programmer
+      description: Server application for managing multiple EDC devices
+    architect:
+      role: Solution Architect
+      description: Server architecture for managing fleet of EDC (Electronic Data Capture) devices, device provisioning, transaction routing, ISO-8583 protocol handling
+    payment:
+      role: Software Architect, Lead Programmer
+      description: Server managing a fleet of EDC terminals. Device provisioning, transaction routing
+
+- id: atm-integration
+  year: '2008'
+  project: ATM Integration
+  tech: Java, Spring Framework, Hibernate, ISO-8583
+  variants:
+    general:
+      client: Bank Windu Kencana Indonesia
+      client_url: http://www.bankwindu.com/
+      role: Software Architect, Lead Programmer
+      description: Connecting between core banking application and ATM BCA network
+    architect:
+      client: Bank Windu Kencana Indonesia
+      client_url: http://www.bankwindu.com/
+      role: Solution Architect
+      description: Integration architecture connecting core banking application to ATM BCA network via ISO-8583, transaction mapping, error handling, reconciliation
+    payment:
+      client: Bank Windu Kencana (now CCB Indonesia)
+      role: Software Architect, Lead Programmer
+      description: Connect core banking to the ATM BCA network. Transaction mapping, error handling, reconciliation
+
+- id: core-banking-application
+  year: '2003'
+  project: Core Banking Application
+  client: Enciety
+  role: Solution Architect
+  description: Evaluate and compare available tech stacks, select Java Servlet + Velocity + Hibernate as the optimal combination, define overall application structure, implement design patterns for transaction processing, account management, and reporting modules
+  tech: Java Servlet, Velocity Template Engine, Hibernate ORM
+
+- id: reference-data-administration-system
+  year: '2026'
+  project: Reference Data Administration System
+  client: Via system integrator
+  role: Solution Architect, Lead Programmer
+  description: Back-office system for a regulated financial institution. Reference data with maker-checker approval, directory sign-in with second factor, OAuth service-to-service API. In production since September 2026
+  tech: Java 25, Spring Boot, Vue 3, Oracle, Kubernetes/OpenShift, OpenTelemetry
+
+- id: real-time-interbank-clearing-and-settlement-proof-of-concept
+  year: '2026'
+  project: Real-Time Interbank Clearing and Settlement (Proof of Concept)
+  client: ArtiVisi Intermedia (internal)
+  role: Solution Architect, Lead Programmer
+  description: Clean-room proof of concept of a real-time credit transfer system. ISO 20022 pacs.008/pacs.002 flow, two-phase prefunded settlement, Kafka as source of truth with Oracle CQRS projection. Money conservation and exactly-once terminal state held across 3.7M transactions, including a settlement-engine crash mid-run
+  tech: Java 25, Spring Boot 4, Kafka Streams, RocksDB, Oracle, Ansible
+
+- id: snap-provider-simulator
+  year: '2026'
+  project: SNAP Provider Simulator
+  client: ArtiVisi Intermedia (open source)
+  role: Software Architect, Lead Programmer
+  description: Bank-side simulator of SNAP BI virtual account APIs for partner development and testing. Asymmetric and symmetric request signing, bank-hosted and biller-hosted inquiry and payment, statement export
+  tech: Java, Spring Boot, PostgreSQL
+
+- id: remittance-gateway
+  year: 2023--2025
+  project: Remittance Gateway
+  client: Bank Negara Indonesia (BNI)
+  role: Software Architect, Lead Programmer
+  description: Remittance API gateway. Account and vostro inquiry, transfer with amend and cancel, bill payment, OAuth 2.0 authorization server, Kafka messaging to the bank backend
+  tech: Java 21, Spring Boot, Spring Authorization Server, Kafka, PostgreSQL
+
+consulting:
+
+- id: 2023-lembaga-administrasi-negara
+  year: '2023'
+  client: Lembaga Administrasi Negara
+  client_url: https://www.lan.go.id/
+  tech: DevOps, Continuous Integration/Delivery
+  variants:
+    general:
+      topic: DevOps Best Practices
+      description: Guide internal DevOps process improvement to follow industry best practices
+    architect:
+      topic: DevOps Architecture
+      description: Assess and redesign internal DevOps pipeline architecture to follow industry best practices
+
+- id: 2022-pt-telkomsel
+  year: '2022'
+  client: PT Telkomsel
+  client_url: https://www.telkomsel.com/
+  topic: Software Engineer Competence Standard
+  tech: Engineering Management, Skill and Competence
+  variants:
+    general:
+      description: Develop corporate standard for software engineer competence
+    architect:
+      description: Design corporate-wide competence framework and assessment standard for software engineers
+
+- id: 2021-pt-kereta-api-indonesia
+  year: '2021'
+  client: PT Kereta Api Indonesia
+  topic: IT Consulting
+  variants:
+    general:
+      client_url: https://www.kai.id/
+      description: Enterprise application integration consulting
+    architect:
+      client_url: https://www.kai.id/
+      description: Enterprise application integration consulting
+
+- id: 2018-icon
+  year: '2018'
+  client: ICON+
+  variants:
+    general:
+      client_url: http://www.iconpln.co.id/
+      topic: CMMI Dev Implementation
+      description: Help ICON+ to achieve CMMI Dev Maturity Level 3
+      tech: CMMI, Process Improvement, Quality Management
+    architect:
+      client_url: http://www.iconpln.co.id/
+      topic: CMMI Dev Implementation
+      description: Help ICON+ to achieve CMMI Dev Maturity Level 3
+      tech: CMMI, Process Improvement, Quality Management
+    payment:
+      topic: CMMI Dev Maturity Level 3
+
+- id: 2018-jurnal-id
+  year: '2018'
+  client: Jurnal.id
+  variants:
+    general:
+      client_url: https://jurnal.id/
+      topic: Application Architecture Best Practices
+      description: Assess coding practices, review source code, provide improvement ideas
+      tech: Java, Code Review, Architecture Improvement
+    architect:
+      client_url: https://jurnal.id/
+      topic: Application Architecture Assessment
+      description: Assess application architecture, review source code for structural issues, provide architecture improvement roadmap
+      tech: Java, Code Review, Architecture Improvement
+    payment:
+      topic: Application Architecture Assessment
+
+- id: 2017-abhimata-persada
+  year: '2017'
+  client: Abhimata Persada
+  client_url: http://www.ptap.co.id/
+  topic: CMMI Dev Implementation
+  description: Help Abhimata to achieve CMMI Dev Maturity Level 3
+  tech: CMMI, Scrum, Process Improvement
+
+- id: 2015-anabatic-technologies
+  year: '2015'
+  client: Anabatic Technologies
+  client_url: https://www.anabatic.com/
+  topic: CMMI Dev Implementation
+  description: Help Anabatic to achieve CMMI Dev Maturity Level 3
+  tech: CMMI, Scrum, Process Improvement
+
+- id: 2013-veritrans
+  year: '2013'
+  variants:
+    general:
+      client: VeriTrans
+      client_url: https://www.veritrans.co.id/
+      topic: Java Application Best Practices
+      description: Reviews application architecture, provides insight on design best practices
+      tech: Java, Maven, Spring Data JPA
+    architect:
+      client: VeriTrans
+      client_url: https://www.veritrans.co.id/
+      topic: Application Architecture Review
+      description: Review application architecture, assess design patterns, provide recommendations on structural improvements
+      tech: Java, Maven, Spring Data JPA
+    payment:
+      client: VeriTrans (now Midtrans)
+      topic: Payment Gateway Architecture Review
+
+training_topics:
+
+- id: generative-ai-for-business-productivity
+  topic: Generative AI for Business Productivity
+  description: Claude & LLM Agents, Prompt Engineering, AI-Assisted Research, Prospect Profiling, Document Automation, Portfolio Monitoring
+  clients: Bank Syariah Indonesia
+
+- id: site-reliability-engineering
+  topic: Site Reliability Engineering
+  variants:
+    general:
+      description: SRE Fundamentals, Linux Administration, Docker, High Availability, Incident Response
+      clients: ArtaJasa
+    architect:
+      description: SRE Fundamentals, Linux Administration, Docker, High Availability Architecture, Incident Response
+      clients: ArtaJasa
+    payment:
+      description: SRE fundamentals, Linux administration, Docker, high availability, incident response
+      clients: ArtaJasa (national ATM and payment switch)
+
+- id: microservices-architecture
+  topic: Microservices Architecture
+  clients: Bank Jateng, Bank BCA, Blanja.com, Generali Insurance, Chubb Insurance
+  variants:
+    general:
+      description: Spring Cloud, API Gateway, Service Discovery, Config Server, Golang, gRPC, Kafka Saga & Outbox, OpenTelemetry
+    architect:
+      description: Spring Cloud, API Gateway, Service Discovery, Config Server, Circuit Breaker, Golang, gRPC, Kafka Saga & Outbox, OpenTelemetry
+    payment:
+      description: Spring Cloud, API gateway, service discovery, config server, circuit breaker, Golang, gRPC, Kafka saga & outbox, OpenTelemetry
+
+- id: devsecops-kubernetes
+  topic: DevSecOps & Kubernetes
+  variants:
+    general:
+      description: Docker, Kubernetes, CI/CD, SAST/DAST Integration, Security Scanning Pipelines
+      clients: Ditjen Bea Cukai, Asuransi Kredit Indonesia, Bank BCA
+    architect:
+      description: Docker, Kubernetes, CI/CD Pipeline Architecture, SAST/DAST Integration, Security Scanning
+      clients: Ditjen Bea Cukai, Asuransi Kredit Indonesia, Bank BCA
+    payment:
+      description: Docker, Kubernetes, CI/CD, SAST/DAST integration, security scanning pipelines
+      clients: Bank BCA, Ditjen Bea Cukai, Asuransi Kredit Indonesia
+
+- id: payment-systems-iso-8583
+  topic: Payment Systems (ISO-8583)
+  variants:
+    general:
+      description: Payment Gateway, ATM/EDC Integration, Bank Switching, Spring Boot + jPOS
+      clients: Bank BCA, Visionet Data Internasional, Induk Koperasi Kredit
+    architect:
+      description: Payment Gateway Architecture, ATM/EDC Integration, Bank Switching, Spring Boot + jPOS
+      clients: Bank BCA, Visionet Data Internasional, Induk Koperasi Kredit
+    payment:
+      description: Payment ecosystem, MTI and bitmap, data elements, network management (sign-on, echo, key exchange), reversal and repeat, PIN block and HSM, MAC, jPOS Q2/Channel/MUX/Packager, ATM-to-switch labs with Spring Boot
+      clients: Bank BCA, Visionet Data Internasional (payment processor), Induk Koperasi Kredit
+
+- id: java-spring-framework
+  topic: Java & Spring Framework
+  variants:
+    general:
+      description: Spring Boot, Spring Security, JPA, REST API, Reactive Programming
+      clients: TelkomSigma, Bank Jateng, Doku, eBDesk, Pegadaian, Ministry of Finance
+    architect:
+      description: Spring Boot, Spring Security, JPA, REST API, Reactive Programming
+      clients: TelkomSigma, Bank Jateng, Doku, eBDesk, Pegadaian, Ministry of Finance
+    payment:
+      description: Spring Boot, Spring Security, JPA, REST API, reactive programming
+      clients: Doku (payment gateway), Bank Jateng, Pegadaian, TelkomSigma, Ministry of Finance
+
+- id: application-security
+  topic: Application Security
+  variants:
+    general:
+      description: OWASP Top 10, SAST (SpotBugs, CodeQL), DAST (OWASP ZAP), OAuth 2.0, SSO
+      clients: MTI/Yokke, Indonesian Government, Direktorat Jenderal Pajak
+    architect:
+      description: OWASP Top 10, SAST (SpotBugs, CodeQL), DAST (OWASP ZAP), OAuth 2.0, SSO Architecture
+      clients: MTI/Yokke, Indonesian Government, Direktorat Jenderal Pajak
+    payment:
+      description: OWASP Top 10, PCI-DSS, cryptography fundamentals, PKI, authentication and MFA, OAuth 2.0, SAST/DAST
+      clients: MTI/Yokke (payment processor), Direktorat Jenderal Pajak, Indonesian Government
+
+- id: automated-testing
+  topic: Automated Testing
+  description: Selenium, Functional Testing, Test Automation
+  clients: Kemenkominfo, Brainmatics
+
+- id: cmmi-process-improvement
+  topic: CMMI & Process Improvement
+  description: CMMI Dev, SCAMPI-A, Process Definition, Quality Management
+  clients: Anabatic, Brainmatics, Traspac
+
+opensource:
+
+- id: oss-payment-gateway
+  name: Payment Gateway
+  url: https://github.com/artivisi/payment-gateway
+  description: Self-hosted multi-bank virtual account gateway with reconciliation
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-account-receivable
+  name: Account Receivable
+  url: https://github.com/artivisi/account-receivable
+  description: Receivables subledger between source systems, payment gateway and general ledger
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-balaka
+  name: Balaka
+  url: https://github.com/artivisi/balaka
+  description: Accounting application with Indonesian tax compliance, payroll, inventory and bank reconciliation
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-tawqi
+  name: Tawqi
+  url: https://github.com/artivisi/tawqi
+  description: Self-hosted PAdES PDF signing with an institution-owned certificate authority
+  platform: Java, PostgreSQL, OpenBao
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-snap-provider-simulator
+  name: SNAP Provider Simulator
+  url: https://github.com/artivisi/snap-provider-simulator
+  description: Bank-side simulator of SNAP BI virtual account APIs
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-hsm-simulator
+  name: HSM Simulator
+  url: https://github.com/artivisi/hsm-simulator
+  description: 'Educational HSM simulator: PIN block, MAC, key ceremony, inter-bank key exchange'
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: oss-sawala
+  name: Sawala
+  url: https://github.com/artivisi/sawala
+  description: School management application for Islamic integrated schools
+  platform: PHP, PostgreSQL
+  framework: Laravel, Filament
+  role: Software Architect, Lead Programmer
+
+- id: oss-aplikasi-tata-kelola
+  name: Aplikasi Tata Kelola
+  url: https://github.com/idtazkia/aplikasi-tata-kelola
+  description: Governance application for higher-education institutions, written as a teaching example
+  platform: Java, PostgreSQL
+  framework: Spring Boot
+  role: Software Architect, Lead Programmer
+
+- id: campus-application-suite
+  name: Campus Application Suite
+  url: http://gitlab.com/tazkia.ac.id
+  description: Campus Administration, HRIS, Finance, Accounting, Enrollment, etc
+  platform: Java, MySQL, PostgreSQL, Kafka
+  framework: Spring Boot, Spring Cloud
+  role: Project Owner, Software Architect, Lead Programmer
+
+- id: biller-simulator
+  name: Biller Simulator
+  url: http://github.com/artivisi/biller-simulator
+  description: Simulator for bill payment system
+  platform: Java, Tomcat, MySQL
+  framework: Java, JSF, JPOS, ISO-8583
+  role: Project Owner, Lead Programmer
+
+- id: web-application-template
+  name: Web Application Template
+  url: http://github.com/artivisi/standard-webapp-archetype
+  description: Application generator for Java web application
+  platform: Java, Tomcat, MySQL
+  framework: Java, Spring Data JPA, Hibernate, Maven
+  role: Project Owner, Lead Programmer
+
+- id: playsms
+  name: PlaySMS
+  url: http://playsms.org
+  description: SMS Gateway Management
+  platform: Linux, Windows, MySQL
+  language: PHP
+  role: Committer
+
+writings:
+
+- id: paper-2026-ocr
+  year: '2026'
+  publisher: Jurnal Ilmiah Edunomika, Vol. 10 No. 1
+  title: Free OCR Implementation with Google Cloud Vision and Telegram for Accounting Applications
+  url: https://doi.org/10.29040/jie.v10i1.19259
+  description: Journal paper, with Hairul Umam. Serverless extraction of invoice and receipt data through Telegram and Google Cloud Vision
+
+- id: paper-2026-queue
+  year: '2026'
+  publisher: Jurnal Ilmiah Edunomika, Vol. 10 No. 1
+  title: Queue Problems with Heterogeneous Arrival and Service Processes
+  url: https://doi.org/10.29040/jie.v10i1.19260
+  description: Journal paper, with Hairul Umam. Queueing analysis with discrete- and continuous-time Markov chains
+
+- id: markdown-dan-pandoc
+  year: '2012'
+  publisher: ArtiVisi Intermedia
+  title: Markdown dan Pandoc
+  url: https://sites.google.com/site/endymuhardin/markdown-dan-pandoc.pdf?attredirects=0&d=1
+  description: Using markdown format and pandoc for authoring books and presentations
+
+- id: minibook-log4j
+  year: '2009'
+  publisher: ArtiVisi Intermedia
+  title: Minibook Log4j
+  url: https://sites.google.com/site/endymuhardin/minibook-log4j.pdf?attredirects=0&d=1
+  description: Application logging concepts and implementation using Log4J
+
+- id: konsep-dan-penggunaan-subversion
+  year: '2009'
+  publisher: ArtiVisi Intermedia
+  title: Konsep dan Penggunaan Subversion
+  description: Version control concepts, use cases, and implementation using Subversion
+
+publications:
+
+- id: pub-2026-ocr
+  year: '2026'
+  title: Free OCR Implementation with Google Cloud Vision and Telegram for Accounting Applications
+  authors: Endy Muhardin, Hairul Umam
+  venue: Jurnal Ilmiah Edunomika, Vol. 10 No. 1 (2026)
+  url: https://doi.org/10.29040/jie.v10i1.19259
+  doi: 10.29040/jie.v10i1.19259
+
+- id: pub-2026-queue
+  year: '2026'
+  title: Queue Problems with Heterogeneous Arrival and Service Processes
+  authors: Hairul Umam, Endy Muhardin
+  venue: Jurnal Ilmiah Edunomika, Vol. 10 No. 1 (2026)
+  url: https://doi.org/10.29040/jie.v10i1.19260
+  doi: 10.29040/jie.v10i1.19260
+
+teaching:
+
+- id: course-misi-101
+  code: MISI.101
+  semester: '1'
+  variants:
+    academic-id:
+      course: Logika Pemrograman Bisnis
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Business Programming Logic (Logika Pemrograman Bisnis)
+      programme: Information Systems
+
+- id: course-misi-102
+  code: MISI.102
+  semester: '1'
+  variants:
+    academic-id:
+      course: Sistem Informasi Organisasi
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Organizational Information Systems (Sistem Informasi Organisasi)
+      programme: Information Systems
+
+- id: course-misi-103
+  code: MISI.103
+  semester: '1'
+  variants:
+    academic-id:
+      course: Infrastruktur Teknologi Informasi
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Information Technology Infrastructure (Infrastruktur Teknologi Informasi)
+      programme: Information Systems
+
+- id: course-misi-201
+  code: MISI.201
+  semester: '2'
+  variants:
+    academic-id:
+      course: Manajemen Data dan Informasi
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Data and Information Management (Manajemen Data dan Informasi)
+      programme: Information Systems
+
+- id: course-misi-202
+  code: MISI.202
+  semester: '2'
+  variants:
+    academic-id:
+      course: Sistem Operasi dan Drone GIS
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Operating Systems and Drone GIS (Sistem Operasi dan Drone GIS)
+      programme: Information Systems
+
+- id: course-misi-203
+  code: MISI.203
+  semester: '2'
+  variants:
+    academic-id:
+      course: Integrasi dan Deployment Sistem
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: System Integration and Deployment (Integrasi dan Deployment Sistem)
+      programme: Information Systems
+
+- id: course-misi-304
+  code: MISI.304
+  semester: '3'
+  variants:
+    academic-id:
+      course: Analisis dan Perancangan Sistem Informasi
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Information Systems Analysis and Design (Analisis dan Perancangan Sistem Informasi)
+      programme: Information Systems
+
+- id: course-misi-401
+  code: MISI.401
+  semester: '4'
+  variants:
+    academic-id:
+      course: Pengujian dan Penjaminan Mutu Perangkat Lunak
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Software Testing and Quality Assurance (Pengujian dan Penjaminan Mutu Perangkat Lunak)
+      programme: Information Systems
+
+- id: course-misi-404
+  code: MISI.404
+  semester: '4'
+  variants:
+    academic-id:
+      course: Business Intelligence
+      programme: S1 Sistem Informasi
+    academic-en:
+      course: Business Intelligence
+      programme: Information Systems
+
+- id: course-miti-201
+  code: MITI.201
+  semester: '2'
+  variants:
+    academic-id:
+      course: Struktur Data
+      programme: S1 Teknik Informatika
+    academic-en:
+      course: Data Structures (Struktur Data)
+      programme: Informatics Engineering
+
+- id: course-miti-202
+  code: MITI.202
+  semester: '2'
+  variants:
+    academic-id:
+      course: Sistem Operasi
+      programme: S1 Teknik Informatika
+    academic-en:
+      course: Operating Systems (Sistem Operasi)
+      programme: Informatics Engineering
+
+- id: course-miti-203
+  code: MITI.203
+  semester: '2'
+  variants:
+    academic-id:
+      course: Jaringan Komputer dan Komputasi Awan
+      programme: S1 Teknik Informatika
+    academic-en:
+      course: Computer Networks and Cloud Computing (Jaringan Komputer dan Komputasi Awan)
+      programme: Informatics Engineering
+
+community_service:
+
+- id: pkm-2026-bssn-mobile
+  year: '2026'
+  variants:
+    academic-id:
+      title: Narasumber Rapat Pembahasan Standar Teknis Keamanan Aplikasi Berbasis Mobile
+      partner: Badan Siber dan Sandi Negara (BSSN), Deputi III
+      description: Narasumber, 25 September 2026. Masukan untuk rancangan standar teknis keamanan aplikasi *mobile* dalam penyusunan Peraturan BSSN tentang Pemerintah Digital
+    academic-en:
+      title: Invited Expert, Technical Standard for Mobile Application Security
+      partner: National Cyber and Crypto Agency (BSSN), Deputy III
+      description: Invited expert, 25 September 2026. Input on the draft mobile application security standard for the BSSN regulation on digital government
+
+- id: pkm-2026-iot-up
+  year: '2026'
+  url: https://artivisi.com/training-iot-pancasila-2026/
+  variants:
+    academic-id:
+      title: Workshop Internet of Things berbasis ESP32
+      partner: Fakultas Teknik, Universitas Pancasila
+      description: Narasumber, 13 dan 16 Juni 2026. Arsitektur sensor, ESP32, WiFi, dan *cloud*; praktik *fire detector* dan absensi RFID
+    academic-en:
+      title: ESP32-based Internet of Things Workshop
+      partner: Faculty of Engineering, Universitas Pancasila
+      description: Instructor, 13 and 16 June 2026. Sensor, ESP32, WiFi and cloud architecture; fire detector and RFID attendance labs
+
+- id: pkm-2026-ai-bsi
+  year: '2026'
+  url: https://artivisi.com/bsi-islamic-ecosystem-ai/
+  variants:
+    academic-id:
+      title: Workshop Pemanfaatan AI
+      partner: Islamic Ecosystem Group, PT Bank Syariah Indonesia
+      description: Narasumber, 23 Mei 2026. Pemanfaatan AI untuk riset pasar, profil prospek, penyusunan materi, dan liputan kegiatan
+    academic-en:
+      title: Workshop on Applied AI
+      partner: Islamic Ecosystem Group, PT Bank Syariah Indonesia
+      description: Instructor, 23 May 2026. AI for market research, prospect profiling, pitch preparation and event coverage
+
+- id: pkm-2025-sre-artajasa
+  year: 2025--2026
+  url: https://github.com/endymuhardin/training-sre-junior-2026-01
+  variants:
+    academic-id:
+      title: Program Pelatihan Junior Site Reliability Engineering
+      partner: PT ArtaJasa Pembayaran Elektronis
+      description: 'Pengampu, tiga batch sejak September 2025. Kurikulum lima hari: *service level*, Linux dan jaringan, *container*, *scripting* dan *hardening*, *high availability*'
+    academic-en:
+      title: Junior Site Reliability Engineering Training Programme
+      partner: PT ArtaJasa Pembayaran Elektronis
+      description: 'Instructor, three batches since September 2025. Five-day curriculum: service levels, Linux and networking, containers, scripting and hardening, high availability'
+
+speaking:
+
+- id: talk-2026-claude-code-dosen
+  year: '2026'
+  url: https://software.endy.muhardin.com/presentasi/claude-code-kinerja-akademik-dosen/
+  variants:
+    academic-id:
+      title: Workshop Penggunaan Claude Code untuk Meningkatkan Kinerja Akademik Dosen
+      event: Workshop praktik, STMIK Tazkia, 12 April 2026
+    academic-en:
+      title: Workshop on Using Claude Code to Improve Lecturers' Academic Work
+      event: Hands-on workshop, STMIK Tazkia, 12 April 2026
+
+intellectual_property:
+
+- id: hki-2026-simasjid
+  year: '2026'
+  title: Sistem Informasi Manajemen Tata Kelola dan Media Informasi Publik Masjid Berbasis Web Responsif
+  variants:
+    academic-id:
+      kind: Hak cipta nasional, tercatat 10 April 2026
+    academic-en:
+      kind: National copyright registration, 10 April 2026

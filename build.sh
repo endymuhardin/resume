@@ -1,122 +1,101 @@
 #!/bin/bash
-set -e
+# Build one CV from src/cv.yaml.
+#
+#   ./build.sh <target>
+#
+# Each target is a profile from src/cv.yaml rendered through one template.
+# src/build-data.py writes that profile's data to output/cv-data.yaml, which
+# pandoc feeds to the template.
+set -euo pipefail
 
-TEMPLATE=${1:-artivisi}
+USAGE="Usage: $0 artivisi|architect|payment|academic-id|academic-en|moderncv|awesome-cv|altacv|jakes|html|card|all"
+
+if [ $# -ne 1 ]; then
+  echo "$USAGE" >&2
+  exit 1
+fi
+
+TARGET=$1
 DATE=$(date +%Y%m%d)
-OUTPUT_NAME="cv-endy-${DATE}.pdf"
+IMAGE=texlive/texlive:latest
+DATA=output/cv-data.yaml
 
-echo "Building with template: $TEMPLATE"
+# Runs a shell command inside the build container, after installing pandoc
+# and the YAML library that src/build-data.py needs.
+in_container() {
+  docker run --rm -v "$(pwd)":/workspace -w /workspace "$IMAGE" \
+    sh -c "apt-get update -qq && apt-get install -y -qq pandoc python3-yaml && $1"
+}
 
-case $TEMPLATE in
-  moderncv)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/cv-template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && pdflatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex"
-    ;;
-  awesome-cv)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             cp src/templates/awesome-cv/awesome-cv.cls output/ && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/awesome-cv/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && xelatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex awesome-cv.cls"
-    ;;
-  altacv)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             cp src/templates/altacv/altacv.cls output/ && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/altacv/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && lualatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex altacv.cls pdfa.xmpi"
-    ;;
-  jakes)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/jakes/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && pdflatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex"
-    ;;
+# build_pdf <profile> <template> <engine> <passes> <output name> [class file]
+build_pdf() {
+  local profile=$1 template=$2 engine=$3 passes=$4 output=$5 class=${6:-}
+  local compile="$engine cv-endy.tex"
+  if [ "$passes" = 2 ]; then
+    compile="$compile && $engine cv-endy.tex"
+  fi
+  local prepare=":"
+  if [ -n "$class" ]; then
+    prepare="cp $class output/"
+  fi
+  in_container "python3 src/build-data.py $profile $DATA && $prepare && \
+    pandoc --metadata-file=$DATA --template=$template -o output/cv-endy.tex /dev/null && \
+    cd output && $compile && \
+    find . -maxdepth 1 \( -name 'cv-endy.*' ! -name 'cv-endy.pdf' -o -name '*.cls' -o -name 'pdfa.xmpi' -o -name 'cv-data.yaml' \) -delete"
+  mv output/cv-endy.pdf "output/$output"
+  echo "Output: output/$output"
+}
+
+# build_html <template> <output file>
+build_html() {
+  in_container "python3 src/build-data.py general $DATA && \
+    pandoc --metadata-file=$DATA --template=$1 -o $2 /dev/null && rm $DATA"
+  echo "Output: $2"
+}
+
+echo "Building: $TARGET"
+
+case $TARGET in
   artivisi)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/artivisi/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && pdflatex cv-endy.tex && pdflatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex"
+    build_pdf general src/templates/artivisi/template.tex pdflatex 2 "cv-endy-${DATE}.pdf"
     ;;
   architect)
-    OUTPUT_NAME="cv-endy-${DATE}-architect.pdf"
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data-architect.yaml --template=src/templates/artivisi/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && pdflatex cv-endy.tex && pdflatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex"
+    build_pdf architect src/templates/artivisi/template.tex pdflatex 2 "cv-endy-${DATE}-architect.pdf"
     ;;
   payment)
-    OUTPUT_NAME="cv-endy-${DATE}-payment.pdf"
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data-payment.yaml --template=src/templates/artivisi/template.tex -o output/cv-endy.tex /dev/null && \
-             cd output && pdflatex cv-endy.tex && pdflatex cv-endy.tex && \
-             rm -f cv-endy.aux cv-endy.log cv-endy.out cv-endy.tex"
+    build_pdf payment src/templates/artivisi/template.tex pdflatex 2 "cv-endy-${DATE}-payment.pdf"
+    ;;
+  academic-id)
+    build_pdf academic-id src/templates/academic/template.tex pdflatex 2 "cv-endy-${DATE}-academic-id.pdf"
+    ;;
+  academic-en)
+    build_pdf academic-en src/templates/academic/template.tex pdflatex 2 "cv-endy-${DATE}-academic-en.pdf"
+    ;;
+  moderncv)
+    build_pdf general src/cv-template.tex pdflatex 1 "cv-endy-${DATE}-moderncv.pdf"
+    ;;
+  awesome-cv)
+    build_pdf general src/templates/awesome-cv/template.tex xelatex 1 "cv-endy-${DATE}-awesome-cv.pdf" src/templates/awesome-cv/awesome-cv.cls
+    ;;
+  altacv)
+    build_pdf general src/templates/altacv/template.tex lualatex 1 "cv-endy-${DATE}-altacv.pdf" src/templates/altacv/altacv.cls
+    ;;
+  jakes)
+    build_pdf general src/templates/jakes/template.tex pdflatex 1 "cv-endy-${DATE}-jakes.pdf"
     ;;
   html)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/html/template.html -o index.html /dev/null"
-    echo "Output: index.html"
-    exit 0
+    build_html src/templates/html/template.html index.html
     ;;
   card)
-    docker run --rm \
-      -v "$(pwd)":/workspace \
-      -w /workspace \
-      texlive/texlive:latest \
-      sh -c "apt-get update -qq && apt-get install -y -qq pandoc && \
-             pandoc --metadata-file=src/cv-data.yaml --template=src/templates/card/template.html -o card.html /dev/null"
-    echo "Output: card.html"
-    exit 0
+    build_html src/templates/card/template.html card.html
     ;;
   all)
-    echo "Building all templates..."
-    for t in artivisi moderncv altacv jakes html card; do
-      echo "=== Building $t ==="
-      $0 $t || echo "Failed: $t"
+    for t in artivisi architect payment academic-id academic-en html card; do
+      "$0" "$t"
     done
-    echo "Done. Check output/cv-endy-*.pdf, index.html, and card.html"
-    exit 0
     ;;
   *)
-    echo "Usage: $0 [artivisi|architect|payment|moderncv|awesome-cv|altacv|jakes|html|card|all]"
+    echo "$USAGE" >&2
     exit 1
     ;;
 esac
-
-# Rename to final output name
-mv output/cv-endy.pdf "output/${OUTPUT_NAME}"
-echo "Output: output/${OUTPUT_NAME}"
