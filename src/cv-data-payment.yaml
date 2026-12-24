@@ -18,8 +18,8 @@ style:
 summary: |
   Payment systems architect with 20+ years in banking and payment software.
   Has built ISO-8583 systems for production since 2008: ATM integration, EDC servers,
-  payment gateway and payment switch. Built an operator system for a national
-  real-time payment network, live in 2026, and an ISO 20022 real-time clearing and settlement proof of concept.
+  payment gateway and payment switch. Built a back-office system for a regulated
+  financial institution, live in 2026, and a clean-room ISO 20022 real-time clearing and settlement proof of concept.
   Wrote the HSM simulator used in his payment training.
   Delivered 40+ corporate trainings for banks, payment processors and fintech teams.
 
@@ -73,17 +73,17 @@ experience:
 
 software_development:
   - year: "2026"
-    project: Real-Time Payment Network Operator System
+    project: Reference Data Administration System
     client: Via system integrator
     role: Solution Architect, Lead Programmer
-    description: Operator system for a national real-time payment network. Participant reference data with maker-checker approval, directory sign-in with second factor, OAuth service-to-service API. In production since September 2026
+    description: Back-office system for a regulated financial institution. Reference data with maker-checker approval, directory sign-in with second factor, OAuth service-to-service API. In production since September 2026
     tech: Java 25, Spring Boot, Vue 3, Oracle, Kubernetes/OpenShift, OpenTelemetry
 
   - year: "2026"
     project: Real-Time Interbank Clearing and Settlement (Proof of Concept)
-    client: Via system integrator
+    client: ArtiVisi Intermedia (internal)
     role: Solution Architect, Lead Programmer
-    description: Clean-room proof of concept of a national real-time credit transfer system. ISO 20022 pacs.008/pacs.002 flow, two-phase prefunded settlement, Kafka as source of truth with Oracle CQRS projection. Money conservation and exactly-once terminal state held across 3.7M transactions, including a settlement-engine crash mid-run
+    description: Clean-room proof of concept of a real-time credit transfer system. ISO 20022 pacs.008/pacs.002 flow, two-phase prefunded settlement, Kafka as source of truth with Oracle CQRS projection. Money conservation and exactly-once terminal state held across 3.7M transactions, including a settlement-engine crash mid-run
     tech: Java 25, Spring Boot 4, Kafka Streams, RocksDB, Oracle, Ansible
 
   - year: "2026"
@@ -170,7 +170,7 @@ training_topics:
 consulting:
   - year: "2021"
     client: PT Kereta Api Indonesia
-    topic: Enterprise SSO Architecture
+    topic: IT Consulting
 
   - year: "2018"
     client: ICON+

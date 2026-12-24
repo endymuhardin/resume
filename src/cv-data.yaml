@@ -103,11 +103,10 @@ software_development:
     tech: Go, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Playwright
 
   - year: "2025"
-    project: High Availability SSO Infrastructure
+    project: Enterprise Infrastructure Engagement
     client: PT Kereta Api Indonesia
     role: Software Architect, Lead Programmer
-    description: Enterprise single sign-on platform with high availability and directory integration
-    tech: Keycloak, OAuth 2.0, OpenID Connect, SAML, Ansible, Docker
+    description: Architecture, implementation and handover of enterprise IT infrastructure
 
   - year: "2025"
     project: HSM Simulator
@@ -212,9 +211,8 @@ consulting:
   - year: "2021"
     client: PT Kereta Api Indonesia
     client_url: https://www.kai.id/
-    topic: Single Sign On Implementation
-    description: Implement Single Sign On, integrate with enterprise applications
-    tech: Keycloak, Single Sign On, OAuth, OpenID Connect, SAML
+    topic: IT Consulting
+    description: Enterprise application integration consulting
 
   - year: "2018"
     client: ICON+
